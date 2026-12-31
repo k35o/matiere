@@ -99,7 +99,7 @@ function decodeStroke(value: unknown): Stroke {
 }
 
 function decodePoints(value: unknown): [Point, ...Point[]] {
-  if (!Array.isArray(value)) throw new Error('点の並びが配列ではない');
+  if (!Array.isArray(value)) throw new TypeError('点の並びが配列ではない');
   const items: readonly unknown[] = value;
   const [first, ...rest] = items.map(decodePoint);
   if (!first) throw new Error('点がない');
